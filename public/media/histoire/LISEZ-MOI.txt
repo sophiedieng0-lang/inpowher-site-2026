@@ -1,0 +1,24 @@
+LES PHOTOS DU FIL CONDUCTEUR
+============================
+
+Dépose ici une photo par événement, sous ces noms exacts :
+
+  event-16.jpg   The Next Step — Grenoble, 2026
+  event-15.jpg   Start with Yourself — Londres, avril 2026
+  event-14.jpg   Workshop Acquisition Client — Paris, avril 2026
+  event-13.jpg   Lancement Scalher — Paris, décembre 2025
+  event-12.jpg   InPowher Sororité — Lyon, décembre 2025
+  event-11.jpg   InPowher Business Trip — Marrakech, octobre 2025
+  event-10.jpg   Make Her Day — Paris, juin 2025
+  event-09.jpg   InPowher China, Canton Fair — Canton, octobre 2024
+  event-08.jpg   Formation E-commerce — Dakar, juillet 2024
+  event-07.jpg   Congrès Esthétique Beauty — Abidjan, mai 2024
+  event-06.jpg   InPowher Business Trip — Marrakech, mai 2024
+  event-05.jpg   Exploiter son potentiel — Paris, avril 2024
+  event-04.jpg   Inspir'Up Day — Grenoble, décembre 2022
+  event-03.jpg   Développer son entreprise à l'international — Dakar, 2022
+  event-02.jpg   The Third Business — Dakar, 2022
+  event-01.jpg   Lancement d'InPowher — Grenoble, mars 2021
+
+Format conseillé : paysage, 4/3, 1200 px de large environ.
+Une photo manquante ne casse rien — la carte s'affiche sans image.

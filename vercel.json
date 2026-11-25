@@ -1,0 +1,19 @@
+{
+  "rewrites": [
+    { "source": "/parcours", "destination": "/index.html" },
+    { "source": "/parcours/:id", "destination": "/index.html" },
+    { "source": "/studio", "destination": "/index.html" },
+    { "source": "/trip", "destination": "/index.html" },
+    { "source": "/ecole", "destination": "/index.html" },
+    { "source": "/outils", "destination": "/index.html" },
+    { "source": "/histoire", "destination": "/index.html" },
+    { "source": "/elles-l-ont-fait", "destination": "/index.html" },
+    { "source": "/use-cases", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/media/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

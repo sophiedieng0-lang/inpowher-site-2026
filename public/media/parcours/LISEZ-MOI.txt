@@ -1,0 +1,8 @@
+Les 3 photos des parcours. Écrase simplement ces fichiers par les tiennes,
+en gardant exactement les mêmes noms :
+
+  starther.jpg   « Je me lance »          (0 à 200 K$)
+  scalher.jpg    « Je suis en croissance » (+ 200 K$)
+  nexther.jpg    « Je crée à côté de mon job »
+
+Format conseillé : portrait, 4/5, au moins 1200 px de large.
