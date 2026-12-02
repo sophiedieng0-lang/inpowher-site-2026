@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router";
 import Logo from "./Logo";
+import { ICLOSED_URL } from "../data/content";
+import { lienBilan } from "../lib/domaine";
 
-const LINKS = [
+/** Le menu du site complet — inpowher.org. */
+const LIENS_SITE = [
   { to: "/", label: "Accueil" },
   { to: "/parcours", label: "Les parcours" },
   { to: "/ecole", label: "L'école" },
@@ -12,9 +15,24 @@ const LINKS = [
   { to: "/trip", label: "Le Trip" },
 ];
 
-export default function SiteHeader() {
+/** Le menu de l'école — school.inpowher.org. Des ancres, une seule page. */
+const LIENS_ECOLE = [
+  { to: "#parcours", label: "Parcours" },
+  { to: "#formations", label: "Formations" },
+  { to: "#outils", label: "Outils" },
+  { to: "#ressources", label: "Ressources" },
+  { to: "#financement", label: "Financement" },
+];
+
+interface Props {
+  /** true sur school.inpowher.org : signature, menu et CTA de l'école */
+  ecole?: boolean;
+}
+
+export default function SiteHeader({ ecole = false }: Props) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const bilan = lienBilan();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -22,6 +40,8 @@ export default function SiteHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const styleLien = { fontSize: "0.93rem", fontWeight: 500, textDecoration: "none", whiteSpace: "nowrap" as const };
 
   return (
     <header
@@ -34,35 +54,59 @@ export default function SiteHeader() {
       }}
     >
       <div className="ip-wrap flex items-center justify-between gap-6" style={{ height: 76 }}>
-        {/* Logo à gauche */}
-        <Link to="/" aria-label="InPowher — accueil" style={{ textDecoration: "none" }}>
-          <Logo height={24} tagline />
-        </Link>
-
-        {/* Navigation à droite */}
-        <nav className="hidden lg:flex items-center gap-7">
-          {LINKS.slice(1).map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              style={({ isActive }) => ({
-                fontSize: "0.93rem",
-                fontWeight: 500,
-                color: isActive ? "var(--ink)" : "var(--ink-soft)",
-                textDecoration: "none",
-                whiteSpace: "nowrap",
-              })}
-            >
-              {l.label}
-            </NavLink>
-          ))}
-          <Link
-            to="/outils"
-            className="ip-btn ip-btn-nuit"
-            style={{ padding: "12px 24px", fontSize: "0.9rem" }}
-          >
-            Outils de croissance offerts
+        {/* À gauche : le logotype, puis le bilan — c'est la première action
+            qu'on propose, avant même le menu. */}
+        <div className="flex items-center gap-4">
+          <Link to="/" aria-label="InPowher — accueil" style={{ textDecoration: "none" }}>
+            <Logo height={24} tagline signature={ecole ? "business school" : "hustle together"} />
           </Link>
+          <a
+            href={bilan}
+            target="_blank"
+            rel="noreferrer"
+            className="ip-btn ip-btn-light hidden sm:inline-flex"
+            style={{ padding: "10px 20px", fontSize: "0.85rem" }}
+          >
+            Faire mon bilan
+          </a>
+        </div>
+
+        {/* À droite : la navigation */}
+        <nav className="hidden lg:flex items-center gap-7">
+          {(ecole ? LIENS_ECOLE : LIENS_SITE.slice(1)).map((l) =>
+            l.to.startsWith("#") ? (
+              <a key={l.to} href={l.to} style={{ ...styleLien, color: "var(--ink-soft)" }}>
+                {l.label}
+              </a>
+            ) : (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                style={({ isActive }) => ({ ...styleLien, color: isActive ? "var(--ink)" : "var(--ink-soft)" })}
+              >
+                {l.label}
+              </NavLink>
+            ),
+          )}
+          {ecole ? (
+            <a
+              href={ICLOSED_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="ip-btn ip-btn-nuit"
+              style={{ padding: "12px 24px", fontSize: "0.9rem" }}
+            >
+              Prendre rendez-vous
+            </a>
+          ) : (
+            <Link
+              to="/outils"
+              className="ip-btn ip-btn-nuit"
+              style={{ padding: "12px 24px", fontSize: "0.9rem" }}
+            >
+              Outils de croissance offerts
+            </Link>
+          )}
         </nav>
 
         {/* Burger */}
@@ -71,7 +115,15 @@ export default function SiteHeader() {
           onClick={() => setOpen(!open)}
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={open}
-          style={{ background: "none", border: "none", cursor: "pointer", minWidth: 44, minHeight: 44, alignItems: "flex-end", justifyContent: "center" }}
+          style={{
+            background: "none",
+            border: "none",
+            cursor: "pointer",
+            minWidth: 44,
+            minHeight: 44,
+            alignItems: "flex-end",
+            justifyContent: "center",
+          }}
         >
           {[0, 1, 2].map((i) => (
             <span
@@ -87,19 +139,51 @@ export default function SiteHeader() {
           className="lg:hidden flex flex-col gap-5 px-6 py-6"
           style={{ background: "#fff", borderTop: "1px solid var(--filet)" }}
         >
-          {LINKS.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
+          {(ecole ? LIENS_ECOLE : LIENS_SITE).map((l) =>
+            l.to.startsWith("#") ? (
+              <a
+                key={l.to}
+                href={l.to}
+                onClick={() => setOpen(false)}
+                style={{ color: "var(--ink)", textDecoration: "none", fontWeight: 600, fontSize: "1.1rem" }}
+              >
+                {l.label}
+              </a>
+            ) : (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                onClick={() => setOpen(false)}
+                style={{ color: "var(--ink)", textDecoration: "none", fontWeight: 600, fontSize: "1.1rem" }}
+              >
+                {l.label}
+              </NavLink>
+            ),
+          )}
+          <a
+            href={bilan}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setOpen(false)}
+            className="ip-btn ip-btn-light justify-center"
+          >
+            Faire mon bilan
+          </a>
+          {ecole ? (
+            <a
+              href={ICLOSED_URL}
+              target="_blank"
+              rel="noreferrer"
               onClick={() => setOpen(false)}
-              style={{ color: "var(--ink)", textDecoration: "none", fontWeight: 600, fontSize: "1.1rem" }}
+              className="ip-btn ip-btn-nuit justify-center"
             >
-              {l.label}
-            </NavLink>
-          ))}
-          <Link to="/outils" onClick={() => setOpen(false)} className="ip-btn ip-btn-nuit justify-center">
-            Outils de croissance offerts
-          </Link>
+              Prendre rendez-vous
+            </a>
+          ) : (
+            <Link to="/outils" onClick={() => setOpen(false)} className="ip-btn ip-btn-nuit justify-center">
+              Outils de croissance offerts
+            </Link>
+          )}
         </nav>
       )}
     </header>

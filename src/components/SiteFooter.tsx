@@ -2,13 +2,18 @@ import { Link } from "react-router";
 import { INSTAGRAM_URL, LUMA_URL, PARCOURS, WHATSAPP_CHAINE_URL } from "../data/content";
 import Logo from "./Logo";
 
-export default function SiteFooter() {
+interface Props {
+  /** true sur school.inpowher.org : signature « business school » */
+  ecole?: boolean;
+}
+
+export default function SiteFooter({ ecole = false }: Props) {
   return (
     <footer style={{ borderTop: "1px solid var(--filet)", marginTop: 60 }}>
       <div className="ip-wrap" style={{ padding: "70px 0 40px" }}>
         <div className="flex flex-wrap justify-between gap-10">
           <div style={{ maxWidth: 330 }}>
-            <Logo height={24} tagline />
+            <Logo height={24} tagline signature={ecole ? "business school" : "hustle together"} />
             <p className="mt-5" style={{ color: "var(--ink-soft)", fontSize: "0.92rem" }}>
               La communauté et l'école des femmes qui entreprennent.
               <br />

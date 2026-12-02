@@ -28,6 +28,12 @@ export const WHATSAPP_CHAINE_URL = "https://whatsapp.com/channel/0029VaDShZaCBtx
 /** La page Luma — les lives et les ateliers, passés et à venir. */
 export const LUMA_URL = "https://luma.com/user/inpowher";
 
+/* Le bilan business vit sur son propre domaine. Le paramètre src dit depuis
+   quel site la personne est arrivée — c'est ce qui permet de mesurer lequel
+   des deux domaines remplit le questionnaire. */
+export const BILAN_URL_SITE = "https://bilan.inpowher.org/?src=site";
+export const BILAN_URL_ECOLE = "https://bilan.inpowher.org/?src=school";
+
 /**
  * Widget Instagram temps réel (behold.so).
  * 1. Crée un compte sur behold.so, connecte @inpowher
@@ -409,7 +415,7 @@ export const PARCOURS: Parcours[] = [
       "On ne va pas te faire choisir une police de logo pendant six mois. On va te mettre en face de vraies personnes, avec une offre claire et un prix assumé, jusqu'à ta première vente encaissée.",
     reconnais: [
       "Tu as une idée, ou une activité qui démarre à peine",
-      "Tu fais entre 0 et 200 K$ de chiffre d'affaires",
+      "Tu fais entre 0 et 200 K€ de chiffre d'affaires",
       "Tu ne sais pas où trouver tes clients, ni quoi leur dire",
       "Tu as peur de « déranger » quand tu proposes ton offre",
     ],
@@ -480,7 +486,7 @@ export const PARCOURS: Parcours[] = [
     heroTexte:
       "Tes clients arrivent parce que tu pousses. On va transformer ça en système : mesuré, délégué, et qui continue de tourner quand tu n'es pas là.",
     reconnais: [
-      "Tu dépasses les 200 K$ de chiffre d'affaires",
+      "Tu dépasses les 200 K€ de chiffre d'affaires",
       "Si tu arrêtes de pousser deux semaines, les ventes chutent",
       "Tu ne sais pas dire précisément d'où vient chaque client",
       "Tu fais encore toi-même des tâches qui se répètent chaque semaine",
@@ -627,8 +633,8 @@ export const BILAN_QUESTIONS: BilanQuestion[] = [
     aide: "Réponds sur les 12 derniers mois, même approximativement.",
     reponses: [
       { label: "Je n'ai pas encore vendu", vers: "starther" },
-      { label: "Entre 0 et 200 K$", vers: "starther" },
-      { label: "Plus de 200 K$", vers: "scalher" },
+      { label: "Entre 0 et 200 K€", vers: "starther" },
+      { label: "Plus de 200 K€", vers: "scalher" },
       { label: "Je suis salariée, c'est un projet à côté", vers: "nexther" },
     ],
   },

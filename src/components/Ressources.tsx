@@ -247,7 +247,7 @@ export default function Ressources() {
                       className={`ip-btn ${ouvert ? "ip-btn-nuit" : "ip-btn-dye"} w-full justify-center`}
                       style={{ fontSize: "0.9rem", padding: "12px 18px" }}
                     >
-                      {ouvert ? "Bientôt disponible" : "Débloquer gratuitement"}{" "}
+                      {ouvert ? "Bientôt disponible" : "Débloquer l'outil gratuitement"}{" "}
                       <span className="ip-arrow">→</span>
                     </button>
                   )}

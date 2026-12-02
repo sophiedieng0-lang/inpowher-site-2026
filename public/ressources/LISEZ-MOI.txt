@@ -1,0 +1,34 @@
+DOSSIER DES LEAD MAGNETS
+========================
+
+Tout ce qui est depose ici est servi par Vercel a l'adresse :
+
+    https://www.inpowher.org/ressources/<nom-du-fichier>
+
+Reglages appliques dans vercel.json pour ce dossier :
+
+  X-Robots-Tag: noindex, nofollow, noarchive
+      Google n'indexe pas ces fichiers. Sans cette ligne, le PDF se
+      retrouve dans les resultats de recherche et les gens le recuperent
+      sans passer par le formulaire - tu perds le lead.
+
+  Content-Disposition: attachment
+      Le clic declenche un telechargement au lieu d'ouvrir le PDF dans
+      l'onglet.
+
+  Cache-Control: public, max-age=86400
+      Un jour de cache. Si tu remplaces un fichier et que tu veux la mise
+      a jour tout de suite, change son nom.
+
+REGLES
+------
+  - PDF, trames, playbooks : ici, moins de 25 Mo par fichier.
+  - Videos : jamais ici. Elles restent sur Bunny Stream.
+  - Contenu payant de l'ecole : jamais ici. Le depot est prive, mais
+    tout ce que Vercel deploie est public.
+
+NOMMAGE
+-------
+En minuscules, sans accent ni espace, avec des tirets :
+    21-canaux-acquisition-client.pdf
+    reconstruire-sa-vision.pdf

@@ -27,6 +27,15 @@
 
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
+  /* Uniquement pour le « her » du logotype */
+  --font-logo: "DM Sans", system-ui, sans-serif;
+
+  /* Rayon des petites cartes, surfaces sur fond noir, pas vertical des
+     sections. Partagés avec le site InPowher Business School. */
+  --radius-sm: 20px;
+  --sur-nuit: rgba(255, 255, 255, 0.65);
+  --sur-nuit-faible: rgba(255, 255, 255, 0.42);
+  --pas: clamp(80px, 9vw, 128px);
 }
 
 * {
@@ -109,6 +118,31 @@ a {
   font-weight: 400;
   letter-spacing: -0.015em;
   line-height: 1.1;
+}
+
+/* ---------- Logotype ----------
+   « Inpow » en Inter 700, « her » en DM Sans italique. Les deux spans se
+   touchent : aucun espace, aucune marge. Même rendu sur inpowher.org et sur
+   le site InPowher Business School. */
+.ip-logo {
+  display: inline-block;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.ip-logo-light {
+  color: #fff;
+}
+.ip-logo-inpow {
+  font-weight: 700;
+}
+.ip-logo-her {
+  font-family: var(--font-logo);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.06em;
+  letter-spacing: -0.01em;
 }
 
 .ip-label {

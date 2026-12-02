@@ -17,12 +17,18 @@ interface LogoProps {
   height?: number;
   /** true sur fond noir */
   light?: boolean;
-  /** affiche la signature « hustle together » sous le logo */
+  /** affiche la signature sous le logo */
   tagline?: boolean;
+  /** ce qui est écrit sous le logotype — « business school » sur school.inpowher.org */
+  signature?: string;
 }
 
-export default function Logo({ height = 26, light = false, tagline = false }: LogoProps) {
-  const couleur = light ? "#ffffff" : "var(--ink)";
+export default function Logo({
+  height = 26,
+  light = false,
+  tagline = false,
+  signature = "hustle together",
+}: LogoProps) {
   const couleurDouce = light ? "rgba(255,255,255,0.6)" : "var(--ink-soft)";
 
   return (
@@ -36,22 +42,11 @@ export default function Logo({ height = 26, light = false, tagline = false }: Lo
       ) : (
         <span
           aria-label="InPowher"
-          style={{
-            display: "inline-block",
-            fontSize: height,
-            lineHeight: 1,
-            letterSpacing: "-0.035em",
-            color: couleur,
-            whiteSpace: "nowrap",
-          }}
+          className={light ? "ip-logo ip-logo-light" : "ip-logo"}
+          style={{ fontSize: height }}
         >
-          <span style={{ fontWeight: 700 }}>Inpow</span>
-          <span
-            className="ip-serif"
-            style={{ fontSize: "1.06em", letterSpacing: "-0.01em" }}
-          >
-            her
-          </span>
+          <span className="ip-logo-inpow">Inpow</span>
+          <span className="ip-logo-her">her</span>
         </span>
       )}
 
@@ -64,7 +59,7 @@ export default function Logo({ height = 26, light = false, tagline = false }: Lo
             marginTop: 3,
           }}
         >
-          hustle together
+          {signature}
         </span>
       )}
     </span>

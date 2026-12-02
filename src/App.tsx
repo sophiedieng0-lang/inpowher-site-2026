@@ -8,11 +8,19 @@ import Studio from "./pages/Studio";
 import Trip from "./pages/Trip";
 import Ecole from "./pages/Ecole";
 import Outils from "./pages/Outils";
+import BusinessSchool from "./pages/BusinessSchool";
+import { estEcole } from "./lib/domaine";
 
 export default function App() {
+  /* Un seul site, deux portes. Sur school.inpowher.org la racine affiche
+     l'école ; sur inpowher.org elle affiche la page d'accueil habituelle.
+     Le reste des routes fonctionne sur les deux domaines. */
+  const ecole = estEcole();
+
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={ecole ? <BusinessSchool /> : <Home />} />
+      <Route path="/business-school" element={<BusinessSchool />} />
       <Route path="/parcours" element={<ParcoursIndex />} />
       <Route path="/parcours/:id" element={<Parcours />} />
       <Route path="/studio" element={<Studio />} />

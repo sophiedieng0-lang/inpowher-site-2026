@@ -80,7 +80,7 @@ export default function Outils() {
       </section>
 
       <Marquee
-        items={["Trames", "Protocoles", "Vidéos", "Acquisition client", "IA", "Gratuit"]}
+        items={["Trames", "Protocoles", "Vidéos", "Acquisition client", "IA", "Croissance"]}
       />
 
       {/* ================= LA BIBLIOTHÈQUE ================= */}
