@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router";
 import Marquee from "../components/Marquee";
 import ParcoursCards from "../components/ParcoursCards";
+import PlateformesMembres from "../components/PlateformesMembres";
 import Ressources from "../components/Ressources";
 import Reveal from "../components/Reveal";
 import Shapes from "../components/Shapes";
@@ -104,6 +105,29 @@ export default function Outils() {
           </div>
 
           <Ressources />
+        </div>
+      </section>
+
+      {/* ================= LES PLATEFORMES MEMBRES ================= */}
+      <section
+        id="plateformes"
+        style={{ background: "var(--cream-2)", padding: "90px 0", scrollMarginTop: 96 }}
+      >
+        <div className="ip-wrap">
+          <Reveal>
+            <span className="ip-section-label">Ressources membres</span>
+            <h2
+              className="ip-h2"
+              style={{ fontSize: "clamp(2rem,4vw,3.2rem)", margin: "16px 0 16px" }}
+            >
+              Les plateformes, déjà <span className="ip-serif">triées.</span>
+            </h2>
+            <p className="ip-lead" style={{ marginBottom: 44 }}>
+              Neuf bibliothèques de référence, rangées par usage, pour ne pas perdre trois soirées
+              à chercher par où commencer. L'accès s'ouvre avec ton espace membre.
+            </p>
+          </Reveal>
+          <PlateformesMembres />
         </div>
       </section>
 

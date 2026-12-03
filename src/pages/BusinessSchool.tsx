@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import Marquee from "../components/Marquee";
 import ModaleCapture from "../components/ModaleCapture";
+import PlateformesMembres from "../components/PlateformesMembres";
 import Reveal from "../components/Reveal";
 import Shapes from "../components/Shapes";
 import SiteFooter from "../components/SiteFooter";
@@ -17,12 +18,7 @@ import {
   FINANCEMENT_ECOLE,
   FORMATIONS_ECOLE,
   PEDAGOGIE_ECOLE,
-  PLATEFORMES_ECOLE,
 } from "../data/ecole";
-import { ICONES_PLATEFORMES } from "../data/icones-plateformes";
-
-/** L'espace membre, où s'ouvrent les bibliothèques de plateformes. */
-const ESPACE_MEMBRE = "https://app.gohighlevel.com/login";
 
 /** Candidater à un parcours ou à une formation : l'autre formulaire. */
 const FORM_CANDIDATURE = FORMULAIRE_URL;
@@ -32,13 +28,6 @@ const ORDRE = ["starther", "nexther", "scalher"];
 
 /** « starther » → « Starther » : le nom d'une seule pièce, comme le logotype. */
 const nomParcours = (id: string) => id.charAt(0).toUpperCase() + id.slice(1);
-
-const CADENAS = (
-  <svg width="11" height="13" viewBox="0 0 11 13" fill="none" aria-hidden="true">
-    <rect x="1" y="5.5" width="9" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
-    <path d="M3.5 5.5V3.5a2 2 0 0 1 4 0v2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-  </svg>
-);
 
 export default function BusinessSchool() {
   const parcours = ORDRE.map((id) => PARCOURS.find((p) => p.id === id)).filter(
@@ -303,25 +292,7 @@ export default function BusinessSchool() {
               </p>
             </div>
           </Reveal>
-          <div className="ressources-grid">
-            {PLATEFORMES_ECOLE.map((p, i) => (
-              <Reveal key={p.nom} delay={(i % 3) * 70}>
-                <a href={ESPACE_MEMBRE} target="_blank" rel="noreferrer" className="ip-door ressource-card">
-                  <div className="ressource-tete">
-                    <span
-                      className="ressource-icon"
-                      aria-hidden="true"
-                      dangerouslySetInnerHTML={{ __html: ICONES_PLATEFORMES[i] ?? "" }}
-                    />
-                    <span className="ressource-theme">{p.theme}</span>
-                  </div>
-                  <h3 className="ressource-nom">{p.nom}</h3>
-                  <p className="ressource-desc">{p.desc}</p>
-                  <span className="ressource-lock">{CADENAS}Réservé aux membres</span>
-                </a>
-              </Reveal>
-            ))}
-          </div>
+          <PlateformesMembres />
         </div>
       </section>
 
