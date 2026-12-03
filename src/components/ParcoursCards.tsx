@@ -25,7 +25,7 @@ export default function ParcoursCards({ exclude, compact = false }: ParcoursCard
             onClick={() => localStorage.setItem("inpowher_parcours", p.id)}
           >
             <div className="relative overflow-hidden">
-              <img src={p.photo} alt={`${p.titre} — parcours ${p.marque}`} loading="lazy" />
+              <img src={p.photo} alt={`${p.titre} · parcours ${p.marque}`} loading="lazy" />
               <span
                 className="ip-label absolute top-4 left-4 px-3 py-1.5"
                 style={{

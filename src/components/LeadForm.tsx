@@ -34,11 +34,11 @@ export default function LeadForm({
     const whatsapp = String(fd.get("whatsapp") || "").trim();
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setErreur("Vérifie ton adresse email — il manque quelque chose.");
+      setErreur("Vérifie ton adresse email, il manque quelque chose.");
       return;
     }
     if (showWhatsapp && whatsapp.replace(/\D/g, "").length < 8) {
-      setErreur("Ton numéro WhatsApp semble incomplet — pense à l'indicatif pays (ex. +33).");
+      setErreur("Ton numéro WhatsApp semble incomplet. Pense à l'indicatif pays (ex. +33).");
       return;
     }
 
@@ -91,7 +91,7 @@ export default function LeadForm({
         </p>
         <p className="mt-3" style={{ color: nuit ? "rgba(255,255,255,0.72)" : "var(--ink-soft)" }}>
           Dernière étape : réserve ton <strong>bilan business</strong>. Trente minutes pour faire le
-          point sur ton acquisition et repartir avec tes 3 priorités — que tu continues avec nous ou
+          point sur ton acquisition et repartir avec tes 3 priorités, que tu continues avec nous ou
           non.
         </p>
         <a
@@ -151,7 +151,7 @@ export default function LeadForm({
               margin: "7px 0 0",
             }}
           >
-            Avec l'indicatif pays — c'est là qu'on t'envoie le lien de la formation.
+            Avec l'indicatif pays : c'est là qu'on t'envoie le lien de la formation.
           </p>
         </div>
       )}

@@ -30,7 +30,7 @@ export default function App() {
       <Route path="/ecole" element={<Ecole />} />
       <Route path="/outils" element={<Outils />} />
 
-      {/* Anciennes adresses — on ne casse aucun lien déjà partagé */}
+      {/* Anciennes adresses : on ne casse aucun lien déjà partagé */}
       <Route path="/use-cases" element={<Navigate to="/elles-l-ont-fait" replace />} />
       <Route path="/parcours/lancer" element={<Navigate to="/parcours/starther" replace />} />
       <Route path="/parcours/croissance" element={<Navigate to="/parcours/scalher" replace />} />

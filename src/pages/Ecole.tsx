@@ -17,7 +17,7 @@ const FORMATS = [
     lieu: "Paris",
     accroche: "Tu viens, tu travailles, tu repars avec du concret.",
     texte:
-      "Six salles de formation sur deux étages, un Lab IA à Paris 2ᵉ, un espace de coworking — et des salles à Dakar. Tu travailles à côté d'autres femmes qui construisent, et c'est souvent là que les choses se débloquent.",
+      "Six salles de formation sur deux étages, un Lab IA à Paris 2ᵉ, un espace de coworking, et des salles à Dakar. Tu travailles à côté d'autres femmes qui construisent, et c'est souvent là que les choses se débloquent.",
     points: [
       "Ateliers en petit groupe",
       "Accès au coworking entre les séances",
@@ -224,7 +224,7 @@ export default function Ecole() {
                 className="ip-lead"
                 style={{ color: "var(--ink-soft)", margin: "18px auto 0", maxWidth: "54ch" }}
               >
-                Plusieurs blocs de compétences. Tu peux en suivre un seul ou les cumuler —
+                Plusieurs blocs de compétences. Tu peux en suivre un seul ou les cumuler,
                 l'essentiel, c'est de mettre en application.
               </p>
             </Reveal>
@@ -260,7 +260,7 @@ export default function Ecole() {
                     >
                       {n.cle}{" "}
                       <span className="ip-serif" style={{ color: "var(--ink-soft)" }}>
-                        — {n.titre.toLowerCase()}.
+                        · {n.titre.toLowerCase()}.
                       </span>
                     </h3>
                     <p
@@ -601,7 +601,7 @@ export default function Ecole() {
                       >
                         trois parcours
                       </Link>{" "}
-                      — ils t'orientent en deux minutes.
+                      : ils t'orientent en deux minutes.
                     </p>
                   </div>
                 </div>
@@ -613,7 +613,7 @@ export default function Ecole() {
                     border: "1px solid rgba(255,255,255,0.14)",
                   }}
                 >
-                  <FormulaireExterne titre="Candidature — InPowher School" />
+                  <FormulaireExterne titre="Candidature InPowher School" />
                 </div>
               </div>
             </div>

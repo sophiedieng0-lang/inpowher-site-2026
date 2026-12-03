@@ -76,11 +76,11 @@ export default function Ressources() {
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setErreur("Vérifie ton adresse e-mail — il manque quelque chose.");
+      setErreur("Vérifie ton adresse e-mail, il manque quelque chose.");
       return;
     }
     if (whatsapp.replace(/\D/g, "").length < 8) {
-      setErreur("Ton numéro WhatsApp semble incomplet — pense à l'indicatif pays (ex. +33).");
+      setErreur("Ton numéro WhatsApp semble incomplet. Pense à l'indicatif pays (ex. +33).");
       return;
     }
     if (!consentement) {
@@ -91,7 +91,7 @@ export default function Ressources() {
     /* On N'ATTEND PAS l'envoi : `keepalive` garantit que la requête part même
        si l'onglet change, et surtout le navigateur n'ouvre un nouvel onglet que
        dans la foulée immédiate du clic. Après un `await`, le bloqueur de fenêtres
-       l'interdirait — et le Drive ne s'ouvrirait pas. */
+       l'interdirait, et le Drive ne s'ouvrirait pas. */
     void envoyerLead({
       type: "ressource",
       ressource: demandee ? demandee.cle : "",
@@ -163,7 +163,7 @@ export default function Ressources() {
               margin: "0 0 30px",
             }}
           >
-            Ton accès est ouvert — toutes les ressources, celles d'aujourd'hui et les
+            Ton accès est ouvert. Toutes les ressources, celles d'aujourd'hui et les
             prochaines.
           </p>
         </Reveal>
@@ -334,7 +334,7 @@ export default function Ressources() {
             </div>
 
             <p style={{ color: "var(--ink-soft)", fontSize: "0.93rem", margin: "14px 0 0" }}>
-              Un seul formulaire, et toute la bibliothèque s'ouvre — celle d'aujourd'hui et les
+              Un seul formulaire, et toute la bibliothèque s'ouvre : celle d'aujourd'hui et les
               prochaines. Le document s'ouvre juste après, dans un nouvel onglet.
             </p>
 

@@ -56,7 +56,7 @@ export default function GatedVideo({
     const waOk = whatsapp.replace(/\D/g, "").length >= 8;
 
     if (!emailOk && !waOk) {
-      setErreur("Laisse-nous ton email ou ton WhatsApp — l'un des deux suffit.");
+      setErreur("Laisse-nous ton email ou ton WhatsApp, l'un des deux suffit.");
       return;
     }
 

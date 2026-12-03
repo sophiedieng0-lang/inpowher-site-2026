@@ -1,6 +1,6 @@
 /* ============================================================
    Contenu propre à school.inpowher.org.
-   Les parcours viennent de content.ts — on ne les redéfinit pas ici.
+   Les parcours viennent de content.ts. On ne les redéfinit pas ici.
    ============================================================ */
 
 export interface FormationEcole {
@@ -60,7 +60,7 @@ export const FORMATIONS_ECOLE: FormationEcole[] = [
     debouches: "Community manager, créatrice de contenu, fondatrice",
   },
   {
-    titre: "PELA — Prise de parole, Éloquence, Leadership & Assertivité",
+    titre: "PELA · Prise de parole, Éloquence, Leadership & Assertivité",
     objectif: "Prendre la parole avec impact, affirmer son leadership et convaincre en public",
     evaluation: "Intervention live devant groupe + feedback structuré",
     debouches: "Speaker, dirigeante, formatrice, mentor",
@@ -73,7 +73,7 @@ export const FORMATIONS_ECOLE: FormationEcole[] = [
   },
   {
     titre: "Lancer un projet Tech",
-    objectif: "Concevoir et piloter un projet tech sans être développeuse — de l'idée au MVP",
+    objectif: "Concevoir et piloter un projet tech sans être développeuse, de l'idée au MVP",
     evaluation: "Présentation de MVP + roadmap produit",
     debouches: "Fondatrice tech, product manager, startupeuse",
   },
@@ -88,7 +88,7 @@ export const PEDAGOGIE_ECOLE: { titre: string; texte: string }[] = [
   {
     titre: "Tu décides, tu ne regardes pas",
     texte:
-      "On travaille sur des situations réelles — les tiennes et celles d'autres entrepreneures. Tu tranches, tu argumentes.",
+      "On travaille sur des situations réelles : les tiennes et celles d'autres entrepreneures. Tu tranches, tu argumentes.",
   },
   {
     titre: "Chaque séance produit quelque chose",
@@ -98,7 +98,7 @@ export const PEDAGOGIE_ECOLE: { titre: string; texte: string }[] = [
   {
     titre: "Tu arrives avec ton expérience",
     texte:
-      "Tu n'es pas une étudiante. Tu as déjà vécu, travaillé, essuyé des échecs — et ça compte.",
+      "Tu n'es pas une étudiante. Tu as déjà vécu, travaillé, essuyé des échecs, et ça compte.",
   },
   {
     titre: "On valide sur la maîtrise, pas sur la présence",
@@ -108,7 +108,7 @@ export const PEDAGOGIE_ECOLE: { titre: string; texte: string }[] = [
   {
     titre: "Celles qui enseignent l'ont fait",
     texte:
-      "Chaque intervenante a construit ce qu'elle enseigne — pas lu dessus. On choisit sur le résultat obtenu.",
+      "Chaque intervenante a construit ce qu'elle enseigne, pas lu dessus. On choisit sur le résultat obtenu.",
   },
 ];
 

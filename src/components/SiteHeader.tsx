@@ -54,20 +54,20 @@ export default function SiteHeader({ ecole = false }: Props) {
       }}
     >
       <div className="ip-wrap flex items-center justify-between gap-6" style={{ height: 76 }}>
-        {/* À gauche : le logotype, puis le bilan — c'est la première action
+        {/* À gauche : le logotype, puis le bilan : c'est la première action
             qu'on propose, avant même le menu. */}
         <div className="flex items-center gap-4">
-          <Link to="/" aria-label="InPowher — accueil" style={{ textDecoration: "none" }}>
+          <Link to="/" aria-label="InPowher, accueil" style={{ textDecoration: "none" }}>
             <Logo height={24} tagline signature={ecole ? "business school" : "hustle together"} />
           </Link>
           <a
             href={bilan}
             target="_blank"
             rel="noreferrer"
-            className="ip-btn ip-btn-light hidden sm:inline-flex"
-            style={{ padding: "10px 20px", fontSize: "0.85rem" }}
+            className="ip-btn ip-btn-nuit hidden sm:inline-flex"
+            style={{ padding: "11px 22px", fontSize: "0.86rem" }}
           >
-            Faire mon bilan
+            Faire mon bilan business
           </a>
         </div>
 
@@ -99,13 +99,16 @@ export default function SiteHeader({ ecole = false }: Props) {
               Prendre rendez-vous
             </a>
           ) : (
-            <Link
+            <NavLink
               to="/outils"
-              className="ip-btn ip-btn-nuit"
-              style={{ padding: "12px 24px", fontSize: "0.9rem" }}
+              style={({ isActive }) => ({
+                ...styleLien,
+                color: isActive ? "var(--ink)" : "var(--ink-soft)",
+                fontWeight: 600,
+              })}
             >
-              Outils de croissance offerts
-            </Link>
+              Outils offerts
+            </NavLink>
           )}
         </nav>
 
@@ -165,9 +168,9 @@ export default function SiteHeader({ ecole = false }: Props) {
             target="_blank"
             rel="noreferrer"
             onClick={() => setOpen(false)}
-            className="ip-btn ip-btn-light justify-center"
+            className="ip-btn ip-btn-nuit justify-center"
           >
-            Faire mon bilan
+            Faire mon bilan business
           </a>
           {ecole ? (
             <a
@@ -180,8 +183,8 @@ export default function SiteHeader({ ecole = false }: Props) {
               Prendre rendez-vous
             </a>
           ) : (
-            <Link to="/outils" onClick={() => setOpen(false)} className="ip-btn ip-btn-nuit justify-center">
-              Outils de croissance offerts
+            <Link to="/outils" onClick={() => setOpen(false)} className="ip-btn ip-btn-light justify-center">
+              Outils offerts
             </Link>
           )}
         </nav>

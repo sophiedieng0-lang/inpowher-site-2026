@@ -17,7 +17,7 @@ export default function SiteFooter({ ecole = false }: Props) {
             <p className="mt-5" style={{ color: "var(--ink-soft)", fontSize: "0.92rem" }}>
               La communauté et l'école des femmes qui entreprennent.
               <br />
-              Lyon · Paris · Dakar — depuis 2020.
+              Lyon · Paris · Dakar, depuis 2020.
             </p>
           </div>
 
@@ -32,7 +32,7 @@ export default function SiteFooter({ ecole = false }: Props) {
                     to={`/parcours/${p.id}`}
                     style={{ color: "var(--ink-soft)", textDecoration: "none", fontSize: "0.92rem" }}
                   >
-                    {p.titre} — {p.marque}
+                    {p.titre} · {p.marque}
                   </Link>
                 </li>
               ))}
@@ -106,7 +106,7 @@ export default function SiteFooter({ ecole = false }: Props) {
           style={{ marginTop: 50, paddingTop: 24, borderTop: "1px solid var(--filet)" }}
         >
           <span style={{ fontSize: "0.82rem", color: "var(--ink-soft)" }}>
-            © {new Date().getFullYear()} InPowher — Tous droits réservés
+            © {new Date().getFullYear()} InPowher · Tous droits réservés
           </span>
           <span style={{ fontSize: "0.82rem", color: "var(--ink-soft)" }}>
             Mentions légales · Confidentialité

@@ -5,6 +5,7 @@ import Shapes from "../components/Shapes";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import {
+  CAPTURE_URL,
   FORMULAIRE_URL,
   ICLOSED_URL,
   PARCOURS,
@@ -22,8 +23,12 @@ import { ICONES_PLATEFORMES } from "../data/icones-plateformes";
 /** L'espace membre, où s'ouvrent les bibliothèques de plateformes. */
 const ESPACE_MEMBRE = "https://app.gohighlevel.com/login";
 
-/** Le formulaire qui garde les outils offerts. */
-const FORM_OUTILS = FORMULAIRE_URL;
+/** Les outils offerts passent par la page de capture : on demande le
+    contact, on donne l'outil. Rien à voir avec une candidature. */
+const FORM_CAPTURE = CAPTURE_URL;
+
+/** Candidater à un parcours ou à une formation : l'autre formulaire. */
+const FORM_CANDIDATURE = FORMULAIRE_URL;
 
 /** Ordre voulu sur cette page : on entre, on teste à côté, on passe à l'échelle. */
 const ORDRE = ["starther", "nexther", "scalher"];
@@ -68,7 +73,7 @@ export default function BusinessSchool() {
   /* La clé de la ressource part dans l'URL du formulaire : c'est elle qui
      dit, dans le CRM, lequel des outils a été demandé. */
   const urlFormulaire = outilOuvert
-    ? `${FORM_OUTILS}?ressource=${encodeURIComponent(outilOuvert.cle)}`
+    ? `${FORM_CAPTURE}?ressource=${encodeURIComponent(outilOuvert.cle)}`
     : "";
 
   return (
@@ -91,7 +96,7 @@ export default function BusinessSchool() {
               compétences, et des séances qui produisent quelque chose à chaque fois.
             </p>
             <div className="hero-ctas">
-              <a href={FORM_OUTILS} target="_blank" rel="noreferrer" className="ip-btn ip-btn-nuit">
+              <a href={FORM_CANDIDATURE} target="_blank" rel="noreferrer" className="ip-btn ip-btn-nuit">
                 Déposer ma candidature<span className="ip-arrow">→</span>
               </a>
               <a href="#parcours" className="ip-lien-doux">
@@ -141,7 +146,7 @@ export default function BusinessSchool() {
                           ))}
                         </ul>
                         <a
-                          href={FORM_OUTILS}
+                          href={FORM_CANDIDATURE}
                           target="_blank"
                           rel="noreferrer"
                           className={`ip-btn parcours-cta ${nuit ? "ip-btn-light" : "ip-btn-nuit"}`}
@@ -183,7 +188,7 @@ export default function BusinessSchool() {
               </h2>
               <p className="ip-lead">
                 Chaque formation se prend seule ou en complément d'un parcours, et se valide sur une
-                production — pas sur un temps de présence. Tu trouves ici l'objectif, la façon dont
+                production, pas sur un temps de présence. Tu trouves ici l'objectif, la façon dont
                 on évalue, et ce que ça ouvre.
               </p>
             </div>
@@ -191,7 +196,7 @@ export default function BusinessSchool() {
           <div className="formation-grid">
             {FORMATIONS_ECOLE.map((f, i) => (
               <Reveal key={f.titre} delay={(i % 3) * 70}>
-                <a href={FORM_OUTILS} target="_blank" rel="noreferrer" className="ip-door formation-card">
+                <a href={FORM_CANDIDATURE} target="_blank" rel="noreferrer" className="ip-door formation-card">
                   <span className="formation-num ip-num">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="formation-titre">{f.titre}</h3>
                   <dl className="formation-meta">
@@ -239,7 +244,7 @@ export default function BusinessSchool() {
                 Six règles, et elles ne <span className="ip-serif">bougent pas.</span>
               </h2>
               <p className="ip-lead ip-lead-light">
-                Ce qui distingue l'école, ce n'est pas le contenu — il existe ailleurs. C'est la
+                Ce qui distingue l'école, ce n'est pas le contenu : il existe ailleurs. C'est la
                 façon dont on te le fait travailler.
               </p>
             </div>
@@ -364,7 +369,7 @@ export default function BusinessSchool() {
               </h2>
               <p className="ip-lead ip-lead-light">
                 Plusieurs dispositifs existent. Celui qui te concerne dépend de ton statut et de ta
-                situation — on l'étudie avec toi avant l'inscription.
+                situation. On l'étudie avec toi avant l'inscription.
               </p>
             </div>
           </Reveal>
@@ -408,7 +413,7 @@ export default function BusinessSchool() {
             </p>
             <div className="hero-ctas" style={{ justifyContent: "center", marginTop: 10 }}>
               <a
-                href={FORM_OUTILS}
+                href={FORM_CANDIDATURE}
                 target="_blank"
                 rel="noreferrer"
                 className="ip-btn ip-btn-nuit"

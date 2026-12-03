@@ -59,7 +59,7 @@ export default function Parcours() {
         }}
       >
         <div className="ip-wrap flex items-center justify-between gap-4" style={{ height: 76 }}>
-          <Link to="/" aria-label="InPowher — accueil" style={{ textDecoration: "none" }}>
+          <Link to="/" aria-label="InPowher, accueil" style={{ textDecoration: "none" }}>
             <Logo height={22} />
             <span
               className="ip-serif block"
@@ -117,7 +117,7 @@ export default function Parcours() {
             <Tilt max={5}>
               <img
                 src={parcours.photo}
-                alt={`${parcours.titre} — parcours ${parcours.marque}`}
+                alt={`${parcours.titre} · parcours ${parcours.marque}`}
                 className="ip-photo"
                 style={{
                   width: "100%",

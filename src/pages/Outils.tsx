@@ -282,7 +282,7 @@ export default function Outils() {
                 }}
               >
                 Une heure, en direct, pour travailler ton acquisition avec nous. Les dates
-                sortent sur notre page d'événements — et l'annonce passe d'abord sur la chaîne
+                sortent sur notre page d'événements, et l'annonce passe d'abord sur la chaîne
                 WhatsApp.
               </p>
               <div className="flex flex-wrap gap-3" style={{ marginTop: 32 }}>
@@ -330,7 +330,7 @@ export default function Outils() {
                   <Link to="/elles-l-ont-fait" className="ip-door h-full">
                     <img
                       src={t.poster}
-                      alt={`${t.prenom} — ${t.activite}`}
+                      alt={`${t.prenom} · ${t.activite}`}
                       loading="lazy"
                       style={{ aspectRatio: "4/5", objectFit: "cover", width: "100%" }}
                     />

@@ -1,5 +1,5 @@
 /* ============================================================
-   InPowher — Contenu central
+   InPowher · Contenu central
    Tout le copy et toutes les constantes du site sont ici.
    ============================================================ */
 
@@ -29,10 +29,17 @@ export const WHATSAPP_CHAINE_URL = "https://whatsapp.com/channel/0029VaDShZaCBtx
 export const LUMA_URL = "https://luma.com/user/inpowher";
 
 /* Le bilan business vit sur son propre domaine. Le paramètre src dit depuis
-   quel site la personne est arrivée — c'est ce qui permet de mesurer lequel
+   quel site la personne est arrivée. C'est ce qui permet de mesurer lequel
    des deux domaines remplit le questionnaire. */
 export const BILAN_URL_SITE = "https://bilan.inpowher.org/?src=site";
 export const BILAN_URL_ECOLE = "https://bilan.inpowher.org/?src=school";
+
+/* Deux formulaires GoHighLevel, deux usages à ne pas confondre.
+   CAPTURE_URL  : les outils offerts. On demande le contact, on donne l'outil.
+   FORMULAIRE_URL : la candidature à un parcours ou à une formation.
+   Mélanger les deux fausse le CRM : une curieuse qui télécharge une trame
+   n'est pas une candidate, et elle ne doit pas recevoir la même suite. */
+export const CAPTURE_URL = "https://api.leadconnectorhq.com/widget/form/v1N2e8wzvV4b2zvp7M4E";
 
 /**
  * Widget Instagram temps réel (behold.so).
@@ -172,7 +179,7 @@ export const VIDEOS = {
 };
 
 /* ============================================================
-   ELLES L'ONT FAIT — les vraies clientes.
+   ELLES L'ONT FAIT · les vraies clientes.
 
    Sur la carte : le prénom + UNE phrase courte, qui donne envie.
    Au clic : le panneau s'ouvre avec ce qu'elle construit, et sa
@@ -292,7 +299,7 @@ export const TEMOIGNAGES: Temoignage[] = [
     video: `${T}/faynara.mp4`,
     poster: `${T}/faynara.jpg`,
     activite:
-      "Entrepreneure dans la mode et la beauté. Elle inspire par ses idées — et sa force, c'est de toujours les essayer.",
+      "Entrepreneure dans la mode et la beauté. Elle inspire par ses idées, et sa force, c'est de toujours les essayer.",
   },
   {
     id: "chayina",
@@ -351,7 +358,7 @@ export const TEMOIGNAGES: Temoignage[] = [
 ];
 
 /* ============================================================
-   L'EXPÉRIENCE INPOWHER — la vie à l'intérieur.
+   L'EXPÉRIENCE INPOWHER · la vie à l'intérieur.
    Des clips muets, courts, sans légende : on montre, on n'explique pas.
    ============================================================ */
 export const EXPERIENCE = Array.from({ length: 12 }, (_, i) => {
@@ -360,7 +367,7 @@ export const EXPERIENCE = Array.from({ length: 12 }, (_, i) => {
 });
 
 /* ============================================================
-   LES TROIS PARCOURS — Starther · Scalher · Nexther
+   LES TROIS PARCOURS · Starther · Scalher · Nexther
    ============================================================ */
 export interface Parcours {
   id: string;
@@ -404,7 +411,7 @@ export const PARCOURS: Parcours[] = [
     repere: "0 à 200 K€ de CA",
     duree: "4 mois",
     resume:
-      "Tu te lances. Il te manque les premiers clients — et les méthodes pour te développer.",
+      "Tu te lances. Il te manque les premiers clients, et les méthodes pour te développer.",
     cta: "Parcours Starther",
     dye: "#111111",
     dyeClair: "#565656",
@@ -422,7 +429,7 @@ export const PARCOURS: Parcours[] = [
     vsl: VIDEOS.vslStarther,
     vslTitre: "Comment trouver tes 10 premiers clients",
     vslTexte:
-      "La formation offerte : la méthode complète, expliquée en vidéo. Regarde-la avant de nous parler — tu comprendras déjà comment on travaille.",
+      "La formation offerte : la méthode complète, expliquée en vidéo. Regarde-la avant de nous parler : tu comprendras déjà comment on travaille.",
     etapes: [
       {
         titre: "Clarifier ton offre",
@@ -464,7 +471,7 @@ export const PARCOURS: Parcours[] = [
     },
     citation: {
       texte:
-        "J'attendais d'être prête. InPowher m'a fait vendre avant de me sentir prête — et c'est ça qui m'a rendue prête.",
+        "J'attendais d'être prête. InPowher m'a fait vendre avant de me sentir prête, et c'est ça qui m'a rendue prête.",
       auteur: "Membre du parcours Starther",
     },
   },
@@ -476,7 +483,7 @@ export const PARCOURS: Parcours[] = [
     repere: "+ 200 K€ de CA",
     duree: "6 mois",
     resume:
-      "Ça tourne. Mais tout repose encore sur toi — et ton acquisition n'est pas un système.",
+      "Ça tourne. Mais tout repose encore sur toi, et ton acquisition n'est pas un système.",
     cta: "Parcours Scalher",
     dye: "#2e2e2e",
     dyeClair: "#6a6a6a",
@@ -525,13 +532,13 @@ export const PARCOURS: Parcours[] = [
       "Ton pass pour l'événement annuel InPowher",
     ],
     ressource: {
-      titre: "L'Audit Acquisition — 12 points",
+      titre: "L'Audit Acquisition · 12 points",
       intro:
         "Le diagnostic complet pour savoir exactement où ton acquisition fuit, et comment la mettre en système.",
       benefices: [
         "Les 12 questions qui révèlent où tu perds des clients",
         "Le tableau de bord des canaux : ce qui produit, ce qui coûte",
-        "La carte des tâches à automatiser — et celles à garder humaines",
+        "La carte des tâches à automatiser, et celles à garder humaines",
         "Le modèle de délégation, sans perdre le contrôle de tes données",
       ],
     },
@@ -615,7 +622,7 @@ export const PARCOURS: Parcours[] = [
 ];
 
 /* ============================================================
-   BILAN BUSINESS — les vraies questions d'orientation
+   BILAN BUSINESS · les vraies questions d'orientation
    Chaque réponse pointe vers un parcours. À la fin : le parcours
    recommandé + la prise de rendez-vous.
    ============================================================ */
@@ -738,7 +745,7 @@ export const ECOLE = {
     "Les Sophie's Strategy",
     "Plusieurs blocs de compétences, à suivre seuls ou à cumuler",
   ],
-  blocs: ["Marketing & IA", "Vente", "E-commerce", "Entreprendre — Starther & Scalher"],
+  blocs: ["Marketing & IA", "Vente", "E-commerce", "Entreprendre · Starther & Scalher"],
 };
 
 /* ---------- Les 4 formations de l'école ---------- */
@@ -867,24 +874,24 @@ export const FORMATIONS: Formation[] = [
     sousTitre: "L'IA comme équipe, pas comme sujet",
     niveau: "Build",
     promesse:
-      "Ton business tourne pendant que tu dors — sans que tu deviennes développeuse.",
+      "Ton business tourne pendant que tu dors, sans que tu deviennes développeuse.",
     aLaFin: [
       "Monter tes automatisations : relances, reporting, publication",
       "Brancher tes outils entre eux sans écrire une ligne de code",
       "Comprendre les modèles de langage et les mettre au service de ton business",
-      "Décider ce que tu automatises — et ce que tu gardes humain",
+      "Décider ce que tu automatises, et ce que tu gardes humain",
     ],
     prerequis: "Savoir utiliser un ordinateur au quotidien. Aucune compétence technique requise.",
     formats: "Présentiel Paris ou en ligne",
   },
   {
     titre: "Trouver sa zone de génie professionnelle",
-    sousTitre: "L'alignement — le socle de tout le reste",
+    sousTitre: "L'alignement, le socle de tout le reste",
     niveau: "Base",
     promesse:
       "Savoir exactement ce qui est fait pour toi. Pas ce qui marche chez les autres : ce que toi tu fais mieux, sans effort, et sur quoi tu peux construire sans t'épuiser.",
     aLaFin: [
-      "Mener un audit complet de tes compétences — acquises, transférables, sous-exploitées",
+      "Mener un audit complet de tes compétences : acquises, transférables, sous-exploitées",
       "Nommer ta zone de génie, avec des preuves et pas une intuition",
       "Construire une offre alignée qui part de là, au prix juste",
       "Reconnaître ce qui te sort de ton alignement, et savoir dire non",
@@ -923,7 +930,7 @@ export const FORMATIONS: Formation[] = [
     formats: "Présentiel Paris ou en ligne",
   },
   {
-    titre: "PELA — Prise de parole, Éloquence, Leadership & Assertivité",
+    titre: "PELA · Prise de parole, Éloquence, Leadership & Assertivité",
     sousTitre: "La posture qui fait signer",
     niveau: "Base",
     promesse:
@@ -950,7 +957,7 @@ export const FORMATIONS: Formation[] = [
       "Mener une séance qui produit une décision, pas une discussion",
       "Remplir ton agenda sans y passer tes journées",
     ],
-    prerequis: "Une expertise démontrée par des résultats — les tiens ou ceux de tes clientes.",
+    prerequis: "Une expertise démontrée par des résultats : les tiens ou ceux de tes clientes.",
     formats: "Présentiel Paris ou en ligne",
   },
   {
@@ -958,7 +965,7 @@ export const FORMATIONS: Formation[] = [
     sousTitre: "De l'idée au produit en ligne",
     niveau: "Base",
     promesse:
-      "Tu mets ton produit en ligne et tu le fais tester par de vrais utilisateurs — sans équipe technique.",
+      "Tu mets ton produit en ligne et tu le fais tester par de vrais utilisateurs, sans équipe technique.",
     aLaFin: [
       "Cadrer ton produit et trancher ce qui part dans la première version",
       "Construire et mettre en ligne ton prototype",
@@ -980,7 +987,7 @@ export const PEDAGOGIE = [
   {
     titre: "Tu décides, tu ne regardes pas",
     texte:
-      "On travaille sur des situations réelles — les tiennes et celles d'autres entrepreneures. Tu tranches, tu argumentes, tu te confrontes à l'avis du groupe. C'est comme ça qu'on apprend à décider seule, après.",
+      "On travaille sur des situations réelles : les tiennes et celles d'autres entrepreneures. Tu tranches, tu argumentes, tu te confrontes à l'avis du groupe. C'est comme ça qu'on apprend à décider seule, après.",
   },
   {
     titre: "Chaque séance produit quelque chose",
@@ -990,7 +997,7 @@ export const PEDAGOGIE = [
   {
     titre: "Tu arrives avec ton expérience",
     texte:
-      "Tu n'es pas une étudiante. Tu as déjà vécu, travaillé, essuyé des échecs — et ça compte. Les intervenantes partent de là, jamais d'une page blanche ni du haut d'une estrade.",
+      "Tu n'es pas une étudiante. Tu as déjà vécu, travaillé, essuyé des échecs, et ça compte. Les intervenantes partent de là, jamais d'une page blanche ni du haut d'une estrade.",
   },
   {
     titre: "On valide sur la maîtrise, pas sur la présence",
@@ -1000,13 +1007,13 @@ export const PEDAGOGIE = [
   {
     titre: "Celles qui enseignent l'ont fait",
     texte:
-      "Chaque intervenante a construit ce qu'elle enseigne — pas lu dessus. On choisit sur le résultat obtenu et sur la capacité à faire pratiquer, pas sur un titre.",
+      "Chaque intervenante a construit ce qu'elle enseigne, pas lu dessus. On choisit sur le résultat obtenu et sur la capacité à faire pratiquer, pas sur un titre.",
   },
 ];
 
 
 /* ============================================================
-   INPOWHER STUDIO — un studio de création. L'IA est un outil,
+   INPOWHER STUDIO · un studio de création. L'IA est un outil,
    pas le sujet. On parle direction artistique d'abord.
    ============================================================ */
 
@@ -1022,7 +1029,7 @@ export const PEDAGOGIE = [
        avant.mp4   le produit seul, en vidéo
        apres.mp4   le même produit shooté, en vidéo
    Tant que `actif` est false, la section affiche un cadre propre
-   avec la mention « bientôt » — rien ne casse.                        */
+   avec la mention « bientôt ». Rien ne casse.                        */
 /* ---------- Cas d'usage : ce que le studio produit, en 4 démos ---------- */
 export interface CasStudio {
   id: string;
@@ -1047,7 +1054,7 @@ export const STUDIO_CAS: CasStudio[] = [
   },
   {
     id: "cas-02",
-    badge: "UGC — photo",
+    badge: "UGC · photo",
     titre: "Ton produit porté, mis en valeur",
     texte:
       "Une pièce sur fond blanc, un visage. Le produit se retrouve porté, stylisé, prêt pour la fiche et pour le feed.",
@@ -1056,7 +1063,7 @@ export const STUDIO_CAS: CasStudio[] = [
   },
   {
     id: "cas-03",
-    badge: "UGC — vidéo",
+    badge: "UGC · vidéo",
     titre: "Une photo devient une vidéo verticale",
     texte:
       "Le format qui performe sur les réseaux, à partir d'une simple image. Pas de tournage, pas de créatrice à briefer.",
@@ -1116,7 +1123,7 @@ export const STUDIO_OFFRE: EtapeOffre[] = [
   },
   {
     n: "02",
-    titre: "On crée ton contenu — IA ou IRL",
+    titre: "On crée ton contenu, IA ou IRL",
     texte:
       "Shooting réel quand la matière l'exige, génération quand la déclinaison suffit. On choisit selon ton produit et ton budget, jamais selon la mode.",
   },
@@ -1138,7 +1145,7 @@ export const STUDIO_OFFRE: EtapeOffre[] = [
 export const STUDIO_SCALER = {
   label: "Scaler",
   hook: "Pendant que tu dors, ta marque teste cinquante publicités.",
-  headline: "Un produit devient cinquante variantes en une après-midi — ",
+  headline: "Un produit devient cinquante variantes en une après-midi. ",
   headlineFin: "tu ne devines plus ce qui marche, tu le mesures.",
   liste: [
     "Des dizaines de variantes publicitaires produites en un seul lot",
@@ -1152,7 +1159,7 @@ export const STUDIO_PILIERS = [
   {
     n: "01",
     t: "Une direction artistique tenue",
-    d: "Une seule identité visuelle, appliquée partout. Tes photos, tes couleurs, ton univers — déclinés sans jamais partir dans tous les sens.",
+    d: "Une seule identité visuelle, appliquée partout. Tes photos, tes couleurs, ton univers, déclinés sans jamais partir dans tous les sens.",
   },
   {
     n: "02",
@@ -1170,7 +1177,7 @@ export const STUDIO_MODULES = [
   {
     n: "01",
     t: "Shooting produit & service",
-    d: "Des visuels studio cohérents de tes produits ou de ton activité — coaching, formation, événementiel — pensés pour vendre, pas juste pour décorer.",
+    d: "Des visuels studio cohérents de tes produits ou de ton activité (coaching, formation, événementiel) pensés pour vendre, pas juste pour décorer.",
   },
   {
     n: "02",
@@ -1185,7 +1192,7 @@ export const STUDIO_MODULES = [
   {
     n: "04",
     t: "Vidéos courtes & reels",
-    d: "Des formats verticaux pour les réseaux et la publicité, montés selon une structure de vente — pas juste un joli montage.",
+    d: "Des formats verticaux pour les réseaux et la publicité, montés selon une structure de vente, pas juste un joli montage.",
   },
   {
     n: "05",
@@ -1225,11 +1232,11 @@ export const STUDIO_CHEMINS = [
 export const FAQ_STUDIO = [
   {
     q: "C'est de la création ou de l'IA ?",
-    a: "De la création. L'IA est un outil parmi d'autres, comme l'appareil photo ou le logiciel de montage. Ce qui fait la qualité, c'est la direction artistique — le cadrage, la lumière, le rythme, le message. L'IA nous permet juste d'aller plus vite et de te coûter moins cher.",
+    a: "De la création. L'IA est un outil parmi d'autres, comme l'appareil photo ou le logiciel de montage. Ce qui fait la qualité, c'est la direction artistique : le cadrage, la lumière, le rythme, le message. L'IA nous permet juste d'aller plus vite et de te coûter moins cher.",
   },
   {
     q: "Faut-il déjà savoir manier ces outils ?",
-    a: "Non. Si tu délègues, tu n'as rien à apprendre : on produit pour toi. Si tu apprends, on part de zéro — les méthodes sont pensées pour des entrepreneures, pas pour des techniciennes.",
+    a: "Non. Si tu délègues, tu n'as rien à apprendre : on produit pour toi. Si tu apprends, on part de zéro : les méthodes sont pensées pour des entrepreneures, pas pour des techniciennes.",
   },
   {
     q: "Ça marche pour un business de service, pas que pour du produit ?",
@@ -1237,7 +1244,7 @@ export const FAQ_STUDIO = [
   },
   {
     q: "Je peux utiliser mes propres visuels et ma marque ?",
-    a: "C'est même recommandé. Tes photos, ton logo, tes couleurs servent de base : on décline ton univers, on ne le remplace pas. Le résultat reste ta marque — en plus cohérente.",
+    a: "C'est même recommandé. Tes photos, ton logo, tes couleurs servent de base : on décline ton univers, on ne le remplace pas. Le résultat reste ta marque, en plus cohérente.",
   },
   {
     q: "Je peux passer de la délégation à la formation ?",
@@ -1277,7 +1284,7 @@ export const RESSOURCES: Ressource[] = [
     titre: "Les 21 canaux d'acquisition client",
     type: "Guide PDF",
     theme: "Marketing",
-    desc: "La liste complète des leviers qu'on teste sur le terrain — organique, payant, partenariats, terrain. À toi de trouver les tiens.",
+    desc: "La liste complète des leviers qu'on teste sur le terrain : organique, payant, partenariats, terrain. À toi de trouver les tiens.",
     action: "Télécharger",
     image: `${MEDIA}/images/trip/cover.jpg`,
     lien: "https://drive.google.com/file/d/1J145fUDUl_B2W5j5YTqDkQx8f9rLL52r/view",

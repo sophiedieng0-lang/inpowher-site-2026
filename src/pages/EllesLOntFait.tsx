@@ -146,7 +146,7 @@ export default function EllesLOntFait() {
                   rel="noreferrer"
                   className="ip-btn ip-btn-nuit w-full justify-center"
                 >
-                  À mon tour — réserver mon bilan <span className="ip-arrow">→</span>
+                  À mon tour, réserver mon bilan <span className="ip-arrow">→</span>
                 </a>
               }
             />

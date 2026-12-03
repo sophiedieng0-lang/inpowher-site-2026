@@ -9,7 +9,7 @@ import Tilt from "../components/Tilt";
 import { CHIFFRES, PHOTOS } from "../data/content";
 
 /* ============================================================
-   LE FIL CONDUCTEUR — les événements qui ont marqué InPowher.
+   LE FIL CONDUCTEUR · les événements qui ont marqué InPowher.
    Du plus récent au plus ancien.
 
    ▸ LES PHOTOS : dépose-les dans public/media/histoire/ sous les
@@ -39,7 +39,7 @@ const FIL: AnneeBloc[] = [
         type: "Event",
         quand: "2026",
         lieu: "Grenoble · France",
-        titre: "The Next Step — Acquisition client & Branding",
+        titre: "The Next Step · Acquisition client & Branding",
         texte:
           "Avec l'agence Fesh Mint. Un événement exclusif mêlant stratégie d'acquisition client et personal branding, pour passer au niveau supérieur.",
       },
@@ -98,7 +98,7 @@ const FIL: AnneeBloc[] = [
         type: "Événement",
         quand: "Juin 2025",
         lieu: "Paris · France",
-        titre: "Make Her Day — la première édition",
+        titre: "Make Her Day · la première édition",
         texte:
           "Une journée dédiée à célébrer, inspirer et connecter les femmes. La toute première édition a réuni la communauté autour d'ateliers, de moments de partage et de sororité pure.",
       },
@@ -112,7 +112,7 @@ const FIL: AnneeBloc[] = [
         type: "InPowher Trip",
         quand: "Octobre 2024",
         lieu: "Canton · Chine",
-        titre: "InPowher China — Canton Fair",
+        titre: "InPowher China · Canton Fair",
         texte:
           "Expédition business à la Canton Fair, le plus grand salon international d'import-export. Une immersion unique dans le commerce mondial.",
       },
@@ -121,7 +121,7 @@ const FIL: AnneeBloc[] = [
         type: "Formation",
         quand: "Juillet 2024",
         lieu: "Dakar · Sénégal",
-        titre: "E-commerce — développer sa marque à l'international",
+        titre: "E-commerce · développer sa marque à l'international",
         texte:
           "Formation intensive à l'Hôtel Azalaï. Les participantes ont appris à structurer leur e-commerce et à développer leur marque au-delà des frontières.",
       },
@@ -162,7 +162,7 @@ const FIL: AnneeBloc[] = [
         type: "Événement",
         quand: "Décembre 2022",
         lieu: "Grenoble · France",
-        titre: "Inspir'Up Day — les clés de la réussite au féminin",
+        titre: "Inspir'Up Day · les clés de la réussite au féminin",
         texte:
           "Apprendre aux jeunes collégiennes à déconstruire les stéréotypes de genre dans la vie professionnelle. Une journée d'inspiration et de transmission pour la nouvelle génération.",
       },
@@ -297,9 +297,9 @@ export default function Histoire() {
       <section style={{ padding: "0 0 40px" }}>
         <div className="ip-wrap" style={{ maxWidth: 760 }}>
 
-          {/* ——— ACTE 1 ——— */}
+          {/* ===== ACTE 1 ===== */}
           <Reveal>
-            <p className="ip-section-label">Acte I — le plafond</p>
+            <p className="ip-section-label">Acte I · le plafond</p>
           </Reveal>
           <Reveal delay={80}>
             <h2 className="ip-h1" style={{ fontSize: "clamp(1.7rem, 3.6vw, 2.6rem)", margin: "16px 0 0" }}>
@@ -336,7 +336,7 @@ export default function Histoire() {
             {[
               "J'ai lancé mon cabinet en management stratégique des ressources humaines. Sans filet, avec l'audace pour seul bagage.",
               "C'est de là qu'est née la pensée d'InPowher, il y a six ans. J'étais seule. Sans mentor. Sans modèle féminin qui me ressemblait. Sans personne pour me dire : « attention, pas par là. » Pour éviter aux autres ce que j'ai vécu.",
-              "Les incubateurs m'ont ouvert leurs portes. Je me suis certifiée, formée, outillée. Et surtout, j'ai trouvé ma blueprint — ma mission de vie.",
+              "Les incubateurs m'ont ouvert leurs portes. Je me suis certifiée, formée, outillée. Et surtout, j'ai trouvé ma blueprint : ma mission de vie.",
             ].map((t, i) => (
               <Reveal key={i} delay={240 + i * 60}>
                 <p style={{ color: "var(--ink-soft)", fontSize: "1.05rem", lineHeight: 1.72, margin: "0 0 18px" }}>
@@ -375,10 +375,10 @@ export default function Histoire() {
             </div>
           </Reveal>
 
-          {/* ——— ACTE 2 ——— */}
+          {/* ===== ACTE 2 ===== */}
           <Reveal>
             <p className="ip-section-label" style={{ marginTop: 72 }}>
-              Acte II — le combat
+              Acte II · le combat
             </p>
           </Reveal>
           <Reveal delay={80}>
@@ -420,10 +420,10 @@ export default function Histoire() {
             </p>
           </Reveal>
 
-          {/* ——— ACTE 3 ——— */}
+          {/* ===== ACTE 3 ===== */}
           <Reveal>
             <p className="ip-section-label" style={{ marginTop: 72 }}>
-              Acte III — la reconversion
+              Acte III · la reconversion
             </p>
           </Reveal>
           <Reveal delay={80}>
@@ -476,7 +476,7 @@ export default function Histoire() {
 
           <Reveal delay={300}>
             <p style={{ color: "var(--ink-soft)", fontSize: "1.05rem", lineHeight: 1.72, margin: "22px 0 0" }}>
-              Tout un écosystème que personne n'a construit pour moi — mais que j'ai bâti pour nous.
+              Tout un écosystème que personne n'a construit pour moi, mais que j'ai bâti pour nous.
             </p>
           </Reveal>
 
@@ -492,7 +492,7 @@ export default function Histoire() {
         </div>
       </section>
 
-      {/* ——— L'APPEL ——— */}
+      {/* ===== L'APPEL ===== */}
       <section style={{ padding: "0 0 90px" }}>
         <div className="ip-wrap">
           <Reveal>
@@ -533,7 +533,7 @@ export default function Histoire() {
                 </h2>
 
                 {[
-                  "Tu sais déjà travailler. Ce qui te manque, ce n'est pas l'envie — c'est un chemin clair, et des femmes qui l'ont déjà pris.",
+                  "Tu sais déjà travailler. Ce qui te manque, ce n'est pas l'envie : c'est un chemin clair, et des femmes qui l'ont déjà pris.",
                   "InPowher, c'est ce que j'aurais voulu trouver en démarrant. Les clés, les outils, et la pièce où on te prend au sérieux.",
                   "Je ne peux pas t'éviter tous les murs. Je peux t'éviter les miens.",
                 ].map((t, i) => (
@@ -559,7 +559,7 @@ export default function Histoire() {
                 </p>
 
                 <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.95rem", margin: "22px 0 0" }}>
-                  — Sophie, fondatrice d'InPowher
+                  Sophie, fondatrice d'InPowher
                 </p>
 
                 <div className="flex flex-wrap gap-3" style={{ marginTop: 36 }}>
@@ -576,7 +576,7 @@ export default function Histoire() {
         </div>
       </section>
 
-      {/* LE FIL CONDUCTEUR — décroissant */}
+      {/* LE FIL CONDUCTEUR, décroissant */}
       <section
         style={{
           padding: "clamp(56px, 7vw, 90px) 0",
@@ -588,7 +588,7 @@ export default function Histoire() {
         <div className="ip-wrap">
           <div className="text-center" style={{ marginBottom: 56 }}>
             <Reveal>
-              <p className="ip-section-label">On avance ensemble — hustle together</p>
+              <p className="ip-section-label">On avance ensemble · hustle together</p>
             </Reveal>
             <Reveal delay={100}>
               <h2 className="ip-h1" style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)", margin: "18px 0 0" }}>

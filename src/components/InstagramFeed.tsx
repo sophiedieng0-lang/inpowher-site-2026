@@ -75,7 +75,7 @@ export default function InstagramFeed() {
             textAlign: "center",
           }}
         >
-          Le flux Instagram en direct s'affiche ici une fois le site en ligne — les aperçus
+          Le flux Instagram en direct s'affiche ici une fois le site en ligne. Les aperçus
           bloquent les scripts externes.
         </p>
       )}

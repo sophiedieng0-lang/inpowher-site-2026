@@ -88,7 +88,7 @@ export default function QuestionnaireVSL({ parcours }: { parcours: string }) {
             fontSize: "0.98rem",
           }}
         >
-          Choisis ton créneau. Trente minutes, offertes, et tu repars avec un plan — que tu
+          Choisis ton créneau. Trente minutes, offertes, et tu repars avec un plan, que tu
           travailles avec nous ou pas.
         </p>
         <a

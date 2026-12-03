@@ -44,14 +44,14 @@ const IMMERSIONS = [
   {
     quand: "Date à venir 2026",
     titre: "Mastermind Premium",
-    lieu: "Maroc — Marrakech",
+    lieu: "Maroc · Marrakech",
     duree: "5 jours",
     points: ["Mastermind stratégique", "Networking premium", "Retraite business intensive"],
   },
   {
     quand: "Octobre 2026",
     titre: "Sourcing & Scaling",
-    lieu: "Chine — Guangzhou · Yiwu",
+    lieu: "Chine · Guangzhou · Yiwu",
     duree: "7 jours",
     points: ["Sourcing fournisseurs", "Visite usines & showrooms", "Expansion e-commerce"],
   },
@@ -159,7 +159,7 @@ export default function Trip() {
             </h1>
             <p className="ip-lead" style={{ color: "var(--ink-soft)", margin: "24px 0 0" }}>
               Ce n'est pas du tourisme d'affaires. C'est une immersion stratégique dans des
-              destinations clés pour ton expansion — pensée pour te donner accès à de nouveaux
+              destinations clés pour ton expansion, pensée pour te donner accès à de nouveaux
               marchés, à des fournisseurs qualifiés et à un réseau d'entrepreneures qui scalent.
             </p>
             <p style={{ margin: "18px 0 0", fontWeight: 600, fontSize: "1.05rem" }}>

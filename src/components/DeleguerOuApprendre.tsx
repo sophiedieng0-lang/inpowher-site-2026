@@ -17,7 +17,7 @@ interface Props {
  */
 export default function DeleguerOuApprendre({
   label = "Deux chemins, un objectif",
-  intro = "Certaines veulent que ça sorte sans y toucher. D'autres veulent savoir le faire elles-mêmes. Les deux sont de bonnes réponses — il faut juste choisir la tienne.",
+  intro = "Certaines veulent que ça sorte sans y toucher. D'autres veulent savoir le faire elles-mêmes. Les deux sont de bonnes réponses, il faut juste choisir la tienne.",
   nuit = false,
 }: Props) {
   const texte = nuit ? "#fff" : "var(--ink)";

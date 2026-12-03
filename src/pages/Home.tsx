@@ -100,7 +100,7 @@ export default function Home() {
               style={{ color: "var(--ink-soft)", maxWidth: 660, margin: "24px auto 0" }}
             >
               Savoir où elles sont, quoi leur dire, combien leur facturer. C'est ça,{" "}
-              <strong style={{ color: "var(--ink)", fontWeight: 600 }}>l'acquisition client</strong> —
+              <strong style={{ color: "var(--ink)", fontWeight: 600 }}>l'acquisition client</strong> :
               le chemin par lequel une cliente arrive jusqu'à toi et te paie. On te l'apprend, et on
               le construit avec toi.
             </p>
@@ -155,7 +155,7 @@ export default function Home() {
                 className="ip-lead mx-auto"
                 style={{ color: "var(--ink-soft)", maxWidth: 620, margin: "20px auto 0" }}
               >
-                Trouve des clients, peu importe où tu en es. Trois parcours, trois rythmes — tu
+                Trouve des clients, peu importe où tu en es. Trois parcours, trois rythmes. Tu
                 choisis celui qui décrit ta situation aujourd'hui.
               </p>
             </Reveal>
@@ -180,7 +180,7 @@ export default function Home() {
       >
         <div className="ip-wrap grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <Reveal>
-            <p className="ip-section-label">Bilan business — offert</p>
+            <p className="ip-section-label">Bilan business offert</p>
             <h2 className="ip-h1" style={{ fontSize: "clamp(1.9rem, 4vw, 3.2rem)", margin: "18px 0 0" }}>
               Cinq questions pour savoir{" "}
               <span className="ip-serif" style={{ color: "var(--ink-soft)" }}>
@@ -190,7 +190,7 @@ export default function Home() {
             <p className="ip-lead" style={{ color: "var(--ink-soft)", margin: "22px 0 0" }}>
               Réponds en une minute : on identifie ton point de départ réel et le parcours qui te
               correspond. Ensuite, un rendez-vous individuel gratuit pour faire le point sur ton
-              acquisition et repartir avec tes 3 priorités — que tu continues avec nous ou non.
+              acquisition et repartir avec tes 3 priorités, que tu continues avec nous ou non.
             </p>
 
             <ul
@@ -338,7 +338,7 @@ export default function Home() {
             </h2>
             <p className="ip-lead" style={{ color: "var(--ink-soft)", margin: "22px 0 0" }}>
               Le studio produit ton image à ta place : shooting, contenus, branding. Parce qu'une
-              offre claire mérite d'être vue — et qu'on achète d'abord avec les yeux.
+              offre claire mérite d'être vue, et qu'on achète d'abord avec les yeux.
             </p>
             <Link to="/studio" className="ip-btn ip-btn-nuit mt-8">
               Découvrir le Studio <span className="ip-arrow">→</span>
