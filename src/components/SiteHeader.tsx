@@ -60,15 +60,19 @@ export default function SiteHeader({ ecole = false }: Props) {
           <Link to="/" aria-label="InPowher, accueil" style={{ textDecoration: "none" }}>
             <Logo height={24} tagline signature={ecole ? "business school" : "hustle together"} />
           </Link>
-          <a
-            href={bilan}
-            target="_blank"
-            rel="noreferrer"
-            className="ip-btn ip-btn-nuit hidden sm:inline-flex"
-            style={{ padding: "11px 22px", fontSize: "0.86rem" }}
-          >
-            Faire mon bilan business
-          </a>
+          {/* Sur inpowher.org le bilan est à gauche, collé au logo.
+              Sur l'école il passe à droite, en bout de menu. */}
+          {!ecole && (
+            <a
+              href={bilan}
+              target="_blank"
+              rel="noreferrer"
+              className="ip-btn ip-btn-nuit hidden sm:inline-flex"
+              style={{ padding: "11px 22px", fontSize: "0.86rem" }}
+            >
+              Faire mon bilan business
+            </a>
+          )}
         </div>
 
         {/* À droite : la navigation */}
@@ -90,13 +94,13 @@ export default function SiteHeader({ ecole = false }: Props) {
           )}
           {ecole ? (
             <a
-              href={ICLOSED_URL}
+              href={bilan}
               target="_blank"
               rel="noreferrer"
               className="ip-btn ip-btn-nuit"
               style={{ padding: "12px 24px", fontSize: "0.9rem" }}
             >
-              Prendre rendez-vous
+              Faire mon bilan business
             </a>
           ) : (
             <NavLink
@@ -178,7 +182,7 @@ export default function SiteHeader({ ecole = false }: Props) {
               target="_blank"
               rel="noreferrer"
               onClick={() => setOpen(false)}
-              className="ip-btn ip-btn-nuit justify-center"
+              className="ip-btn ip-btn-light justify-center"
             >
               Prendre rendez-vous
             </a>

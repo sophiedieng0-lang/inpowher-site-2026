@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import Marquee from "../components/Marquee";
 import Reveal from "../components/Reveal";
 import Shapes from "../components/Shapes";
@@ -145,15 +146,15 @@ export default function BusinessSchool() {
                             <li key={r}>{r}</li>
                           ))}
                         </ul>
-                        <a
-                          href={FORM_CANDIDATURE}
-                          target="_blank"
-                          rel="noreferrer"
+                        {/* Le parcours mène à sa page, avec sa vidéo.
+                            On regarde avant de candidater. */}
+                        <Link
+                          to={`/parcours/${p.id}`}
                           className={`ip-btn parcours-cta ${nuit ? "ip-btn-light" : "ip-btn-nuit"}`}
                         >
                           {p.cta}
                           <span className="ip-arrow">→</span>
-                        </a>
+                        </Link>
                       </div>
                     </article>
                   </Reveal>
