@@ -39,7 +39,7 @@ export const BILAN_URL_ECOLE = "https://bilan.inpowher.org/?src=school";
    FORMULAIRE_URL : la candidature à un parcours ou à une formation.
    Mélanger les deux fausse le CRM : une curieuse qui télécharge une trame
    n'est pas une candidate, et elle ne doit pas recevoir la même suite. */
-export const CAPTURE_URL = "https://api.leadconnectorhq.com/widget/form/v1N2e8wzvV4b2zvp7M4E";
+export const CAPTURE_URL = "https://api.leadconnectorhq.com/widget/form/kUHgUp6k2ULpkHNqscPq";
 
 /**
  * Widget Instagram temps réel (behold.so).

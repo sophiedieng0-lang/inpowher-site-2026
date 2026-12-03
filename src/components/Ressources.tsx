@@ -1,23 +1,18 @@
 import { useState } from "react";
+import ModaleCapture from "./ModaleCapture";
 import Reveal from "./Reveal";
-import { CAPTURE_URL, FILTRES_RESSOURCE, RESSOURCES, type Ressource } from "../data/content";
+import { FILTRES_RESSOURCE, RESSOURCES, type Ressource } from "../data/content";
 
 /**
  * Les outils de croissance offerts.
  *
- * Toutes les ressources sont visibles, et chaque bouton mène à la page de
- * capture GoHighLevel. C'est là que le contact est pris et que la ressource
- * est délivrée : le site ne garde rien et n'envoie rien lui-même.
- *
- * La clé de la ressource part dans l'adresse (?ressource=...), pour savoir
- * dans le CRM laquelle a été demandée et poser le bon tag derrière.
+ * Toutes les ressources sont visibles. Le bouton ouvre le formulaire de
+ * capture GoHighLevel en surimpression : on reste sur la page, et c'est GHL
+ * qui prend le contact et délivre la ressource. Le site ne garde rien.
  */
-function lienCapture(r: Ressource): string {
-  return `${CAPTURE_URL}?ressource=${encodeURIComponent(r.cle)}`;
-}
-
 export default function Ressources() {
   const [filtre, setFiltre] = useState("Tout");
+  const [demandee, setDemandee] = useState<Ressource | null>(null);
   const liste = RESSOURCES.filter((r) => filtre === "Tout" || r.theme === filtre);
 
   return (
@@ -106,15 +101,14 @@ export default function Ressources() {
                 </p>
 
                 <div style={{ marginTop: "auto", paddingTop: 20 }}>
-                  <a
-                    href={lienCapture(r)}
-                    target="_blank"
-                    rel="noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => setDemandee(r)}
                     className="ip-btn ip-btn-nuit w-full justify-center"
                     style={{ fontSize: "0.9rem", padding: "12px 18px" }}
                   >
                     Débloquer l'outil <span className="ip-arrow">→</span>
-                  </a>
+                  </button>
                 </div>
               </div>
             </article>
@@ -130,6 +124,14 @@ export default function Ressources() {
           Offert, sans engagement. On te demande de quoi t'envoyer l'outil, rien de plus.
         </p>
       </Reveal>
+
+      {demandee && (
+        <ModaleCapture
+          cle={demandee.cle}
+          titre={demandee.titre}
+          onFermer={() => setDemandee(null)}
+        />
+      )}
     </div>
   );
 }

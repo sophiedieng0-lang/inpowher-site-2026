@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router";
 import Marquee from "../components/Marquee";
+import ModaleCapture from "../components/ModaleCapture";
 import Reveal from "../components/Reveal";
 import Shapes from "../components/Shapes";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import {
-  CAPTURE_URL,
   FORMULAIRE_URL,
   ICLOSED_URL,
   PARCOURS,
@@ -23,10 +23,6 @@ import { ICONES_PLATEFORMES } from "../data/icones-plateformes";
 
 /** L'espace membre, où s'ouvrent les bibliothèques de plateformes. */
 const ESPACE_MEMBRE = "https://app.gohighlevel.com/login";
-
-/** Les outils offerts passent par la page de capture : on demande le
-    contact, on donne l'outil. Rien à voir avec une candidature. */
-const FORM_CAPTURE = CAPTURE_URL;
 
 /** Candidater à un parcours ou à une formation : l'autre formulaire. */
 const FORM_CANDIDATURE = FORMULAIRE_URL;
@@ -49,33 +45,8 @@ export default function BusinessSchool() {
     (p): p is (typeof PARCOURS)[number] => Boolean(p),
   );
 
-  /* ---- Modale des outils offerts ---------------------------------- */
+  /* ---- Pop-up de capture des outils offerts ---- */
   const [outilOuvert, setOutilOuvert] = useState<{ cle: string; titre: string } | null>(null);
-  const boutonFermer = useRef<HTMLButtonElement>(null);
-  const dernierDeclencheur = useRef<HTMLElement | null>(null);
-
-  const fermer = useCallback(() => setOutilOuvert(null), []);
-
-  useEffect(() => {
-    if (!outilOuvert) {
-      document.body.style.overflow = "";
-      dernierDeclencheur.current?.focus();
-      return;
-    }
-    document.body.style.overflow = "hidden";
-    boutonFermer.current?.focus();
-    const surTouche = (e: KeyboardEvent) => {
-      if (e.key === "Escape") fermer();
-    };
-    document.addEventListener("keydown", surTouche);
-    return () => document.removeEventListener("keydown", surTouche);
-  }, [outilOuvert, fermer]);
-
-  /* La clé de la ressource part dans l'URL du formulaire : c'est elle qui
-     dit, dans le CRM, lequel des outils a été demandé. */
-  const urlFormulaire = outilOuvert
-    ? `${FORM_CAPTURE}?ressource=${encodeURIComponent(outilOuvert.cle)}`
-    : "";
 
   return (
     <>
@@ -288,10 +259,7 @@ export default function BusinessSchool() {
                 <button
                   type="button"
                   className="ip-door outil-card"
-                  onClick={(e) => {
-                    dernierDeclencheur.current = e.currentTarget;
-                    setOutilOuvert({ cle: r.cle, titre: r.titre });
-                  }}
+                  onClick={() => setOutilOuvert({ cle: r.cle, titre: r.titre })}
                 >
                   <div className="outil-tete">
                     <span className="outil-type">{r.type}</span>
@@ -432,46 +400,12 @@ export default function BusinessSchool() {
 
       <SiteFooter ecole />
 
-      {/* ================= MODALE LEAD MAGNET ================= */}
       {outilOuvert && (
-        <div
-          className="ip-modale"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modale-titre"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) fermer();
-          }}
-        >
-          <div className="ip-modale-boite">
-            <div className="ip-modale-tete">
-              <div>
-                <span className="ip-modale-sur">Débloquer l'outil</span>
-                <h2 className="ip-modale-titre" id="modale-titre">
-                  {outilOuvert.titre}
-                </h2>
-              </div>
-              <button
-                type="button"
-                ref={boutonFermer}
-                className="ip-modale-fermer"
-                onClick={fermer}
-                aria-label="Fermer"
-              >
-                ✕
-              </button>
-            </div>
-            <div className="ip-modale-corps">
-              <iframe src={urlFormulaire} title="Formulaire InPowher" />
-            </div>
-            <div className="ip-modale-pied">
-              Le formulaire ne s'affiche pas ?{" "}
-              <a href={urlFormulaire} target="_blank" rel="noreferrer">
-                Ouvrir dans un nouvel onglet
-              </a>
-            </div>
-          </div>
-        </div>
+        <ModaleCapture
+          cle={outilOuvert.cle}
+          titre={outilOuvert.titre}
+          onFermer={() => setOutilOuvert(null)}
+        />
       )}
     </>
   );
