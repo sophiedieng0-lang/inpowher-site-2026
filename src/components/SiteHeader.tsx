@@ -19,7 +19,7 @@ const LIENS_SITE = [
 const LIENS_ECOLE = [
   { to: "#parcours", label: "Parcours" },
   { to: "#formations", label: "Formations" },
-  { to: "#outils", label: "Outils" },
+  { to: "#outils", label: "Outils de croissance" },
   { to: "#ressources", label: "Ressources" },
   { to: "#financement", label: "Financement" },
 ];
@@ -111,7 +111,7 @@ export default function SiteHeader({ ecole = false }: Props) {
                 fontWeight: 600,
               })}
             >
-              Outils offerts
+              Outils de croissance
             </NavLink>
           )}
         </nav>
@@ -188,7 +188,7 @@ export default function SiteHeader({ ecole = false }: Props) {
             </a>
           ) : (
             <Link to="/outils" onClick={() => setOpen(false)} className="ip-btn ip-btn-light justify-center">
-              Outils offerts
+              Outils de croissance
             </Link>
           )}
         </nav>

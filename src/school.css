@@ -717,3 +717,16 @@
 .pedago-item {
   flex: 1;
 }
+
+/* ---------- Ancres du menu ----------
+   L'en-tête est fixe et fait 76 px. Sans cette marge, un clic sur une
+   entrée du menu amène le titre de la section juste dessous l'en-tête,
+   donc caché : on a l'impression que le lien ne marche pas. */
+#parcours,
+#formations,
+#pedagogie,
+#outils,
+#ressources,
+#financement {
+  scroll-margin-top: 96px;
+}

@@ -242,7 +242,7 @@ export default function BusinessSchool() {
         <div className="ip-wrap">
           <Reveal>
             <div className="ip-tete">
-              <span className="ip-section-label">Outils mobilisables immédiatement</span>
+              <span className="ip-section-label">Outils de croissance</span>
               <h2 className="ip-h2">
                 À prendre maintenant,
                 <br />à utiliser <span className="ip-serif">demain.</span>
